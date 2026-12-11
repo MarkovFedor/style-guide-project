@@ -12,38 +12,38 @@
 
 1. Клонируйте репозиторий и перейдите в его корень.
 
-   ```bash
-   git clone https://github.com/MarkovFedor/mvp-delivery-backend.git
-   cd mvp-delivery-backend
-   git checkout 89a3abe1c0ff8a86bf2aad9f09bc91669c58941f
-   ```
+    ```bash
+    git clone https://github.com/MarkovFedor/mvp-delivery-backend.git
+    cd mvp-delivery-backend
+    git checkout 89a3abe1c0ff8a86bf2aad9f09bc91669c58941f
+    ```
 
 2. Создайте в корне файл `.env` с локальными настройками. Значение пароля ниже учебное; замените его. Не публикуйте `.env`.
 
-   ```dotenv
-   POSTGRES_USER=delivery
-   POSTGRES_PASSWORD=local_training_only
-   POSTGRES_DB=delivery
-   POSTGRES_HOST=db
-   POSTGRES_HOST_CONTAINERED=db
-   POSTGRES_PORT=5432
-   ```
+    ```dotenv
+    POSTGRES_USER=delivery
+    POSTGRES_PASSWORD=local_training_only
+    POSTGRES_DB=delivery
+    POSTGRES_HOST=db
+    POSTGRES_HOST_CONTAINERED=db
+    POSTGRES_PORT=5432
+    ```
 
 3. Соберите и запустите контейнеры из корня репозитория.
 
-   ```bash
-   docker compose up -d --build
-   docker compose exec db pg_isready -U delivery -d delivery
-   ```
+    ```bash
+    docker compose up -d --build
+    docker compose exec db pg_isready -U delivery -d delivery
+    ```
 
-   Дождитесь сообщения `accepting connections`. `depends_on` задаёт порядок запуска, но не гарантирует готовность базы. Если проверка неуспешна, повторите её после запуска PostgreSQL.
+    Дождитесь сообщения `accepting connections`. `depends_on` задаёт порядок запуска, но не гарантирует готовность базы. Если проверка неуспешна, повторите её после запуска PostgreSQL.
 
 4. Примените миграции, затем загрузите демонстрационные данные.
 
-   ```bash
-   make migrate
-   make seed
-   ```
+    ```bash
+    make migrate
+    make seed
+    ```
 
 ## Проверка результата
 
